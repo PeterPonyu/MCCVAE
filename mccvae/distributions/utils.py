@@ -1,7 +1,6 @@
 import torch
 
 
-@torch.jit.script
 def euclidean_kl_div(mean1, logvar1, mean2, logvar2):
     kl = logvar2 - logvar1
     kl = kl + (logvar1 - logvar2).exp()
@@ -11,7 +10,6 @@ def euclidean_kl_div(mean1, logvar1, mean2, logvar2):
     return kl
 
 
-@torch.jit.script
 def gamma_kl_div(a1, logb1, a2, logb2):
     kl = a2 * (logb1 - logb2) 
     kl = kl - (torch.lgamma(a1) - torch.lgamma(a2))

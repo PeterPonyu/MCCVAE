@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mccvae"
-version = "0.0.2"
+version = "0.0.3"
 description = "MCCVAE: momentum contrastive coupling unifies discrete and continuous structure in single-cell omics"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -20,7 +20,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 dependencies = [
-    "torch",
+    "torch<2.16",  # geoopt 0.5.1 and PyTorch Geometric 2.8.1 still need torch.jit.script, removed in 2.16
     "torchdiffeq",
     "geoopt",
     "numpy",
