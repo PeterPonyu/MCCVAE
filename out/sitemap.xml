@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://peterponyu.github.io/MCCVAE/</loc></url>
+  <url><loc>https://peterponyu.github.io/MCCVAE/datasets/</loc></url>
+  <url><loc>https://peterponyu.github.io/MCCVAE/datasets/scrna/</loc></url>
+  <url><loc>https://peterponyu.github.io/MCCVAE/datasets/scatac/</loc></url>
+  <url><loc>https://peterponyu.github.io/MCCVAE/models/</loc></url>
+  <url><loc>https://peterponyu.github.io/MCCVAE/metrics/</loc></url>
+</urlset>

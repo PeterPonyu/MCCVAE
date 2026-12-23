@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://peterponyu.github.io/MCCVAE/sitemap.xml

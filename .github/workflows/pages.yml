@@ -6,7 +6,7 @@ on:
       - '.github/workflows/pages.yml'
       - '.gitignore'
       - 'out/**'
-      - 'scripts/check_landing_page.mjs'
+      - 'scripts/check_portal.mjs'
   push:
     branches:
       - main
@@ -14,7 +14,7 @@ on:
       - '.github/workflows/pages.yml'
       - '.gitignore'
       - 'out/**'
-      - 'scripts/check_landing_page.mjs'
+      - 'scripts/check_portal.mjs'
 
 permissions:
   contents: read
@@ -30,11 +30,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Run landing checker fixtures
-        run: node scripts/check_landing_page.mjs --self-test
-
-      - name: Verify landing artifact
-        run: node scripts/check_landing_page.mjs
+      - name: Check the pages, their data and every internal link
+        run: node scripts/check_portal.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
