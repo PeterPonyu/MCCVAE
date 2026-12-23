@@ -151,9 +151,6 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
-
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -201,7 +198,10 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# Local workflow and agent state; out/ remains the tracked Pages artifact.
+# The web pages, written by site/build.mjs
+/out/
+
+# Local workflow and agent state
 .agents/
 .cache/
 .claude/

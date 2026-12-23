@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - '.gitignore'
-      - 'out/**'
+      - 'site/**'
       - 'scripts/check_portal.mjs'
   push:
     branches:
@@ -13,7 +13,7 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - '.gitignore'
-      - 'out/**'
+      - 'site/**'
       - 'scripts/check_portal.mjs'
 
 permissions:
@@ -30,8 +30,21 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Check the pages, their data and every internal link
+      - name: Write the pages
+        run: node site/build.mjs
+
+      - name: Check the pages, their records and every internal link
         run: node scripts/check_portal.mjs
+
+      - name: Get the earlier version of the site (December 2026)
+        uses: actions/checkout@v4
+        with:
+          ref: earlier-site
+          path: earlier-site
+          persist-credentials: false
+
+      - name: Put it under earlier/
+        run: rm -rf earlier-site/.git && mv earlier-site out/earlier
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
