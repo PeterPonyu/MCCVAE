@@ -4,7 +4,6 @@ from torch.distributions import Normal, Gamma
 from torch.distributions.distribution import Distribution
 from ..utils import euclidean_kl_div, gamma_kl_div
 
-@torch.jit.script
 def _log_prob(kl, log_gamma_square, log_beta_square, c):
     log_prob = -kl / log_gamma_square.exp() / (2 * -c)
     log_prob = log_prob - 1.5 * log_beta_square

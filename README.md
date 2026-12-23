@@ -37,6 +37,8 @@ pip install mccvae
 pip install "mccvae[all]"
 ```
 
+This installs PyTorch 2.15 or older: PyTorch 2.16 removed `torch.jit.script`, which `geoopt` 0.5.1 and PyTorch Geometric 2.8.1 still need for the comparison models.
+
 To run the web interface, install from source:
 
 1.  **Clone the repository:**
