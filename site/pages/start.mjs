@@ -96,8 +96,8 @@ ${directions(d.metrics, `${base}metrics/`)}</div>
 <div><h2>Install and first run</h2>
 <div class="stack"><p>For Python 3.9 or newer.</p>
 ${code('pip install mccvae', 'Install command')}
-<p>With the benchmark metrics and the graph baselines, which need PyTorch below 2.16 for now:</p>
-${code('pip install "mccvae[all]" "torch<2.16"', 'Install command with all extras')}
+<p>With the benchmark metrics and the graph baselines:</p>
+${code('pip install "mccvae[all]"', 'Install command with all extras')}
 <p>Your data: an AnnData file (<code>.h5ad</code>) with the counts in a layer. <a class="f-link" href="https://github.com/PeterPonyu/MCCVAE/blob/main/USAGE.md">The usage guide</a> explains every setting.</p></div></div>
 <div class="stack">${code(`import scanpy as sc
 from mccvae import Agent
