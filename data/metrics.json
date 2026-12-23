@@ -1,0 +1,163 @@
+{
+  "evaluators": [
+    {
+      "id": "LSE",
+      "name": "Latent Space Evaluator",
+      "full_name": "SingleCellLatentSpaceEvaluator",
+      "description": "Evaluates latent space quality for single-cell data, designed for trajectory and steady-state data analysis.",
+      "data_types": ["trajectory", "steady_state"],
+      "metrics": [
+        {
+          "id": "manifold_dimensionality",
+          "name": "Manifold Dimensionality Score",
+          "category": "Core Manifold",
+          "description": "Evaluates how efficiently the latent space captures the intrinsic dimensionality using variance thresholds, Kaiser criterion, elbow method, and spectral decay.",
+          "range": "0-1",
+          "interpretation": "Higher indicates more efficient dimension usage"
+        },
+        {
+          "id": "spectral_decay_rate",
+          "name": "Spectral Decay Rate",
+          "category": "Spectral Analysis",
+          "description": "Measures how quickly eigenvalues decay. Fast decay means information is concentrated in fewer dimensions.",
+          "range": "0-1",
+          "interpretation": "Higher indicates information concentration in primary dimensions"
+        },
+        {
+          "id": "participation_ratio",
+          "name": "Participation Ratio Score",
+          "category": "Spectral Analysis",
+          "description": "Quantifies how many dimensions effectively participate in the variance. Based on the ratio of squared sum to sum of squares of eigenvalues.",
+          "range": "0-1",
+          "interpretation": "Trajectory: low (concentrated). Steady-state: high (distributed)",
+          "data_type_dependent": true
+        },
+        {
+          "id": "anisotropy_score",
+          "name": "Isotropy/Anisotropy Score",
+          "category": "Spectral Analysis",
+          "description": "Measures directional uniformity using log-ellipticity, condition numbers, ratio variance, entropy, primary dominance, and effective dimension.",
+          "range": "0-1",
+          "interpretation": "Trajectory: high anisotropy (strong direction). Steady-state: high isotropy (uniform)",
+          "data_type_dependent": true
+        },
+        {
+          "id": "trajectory_directionality",
+          "name": "Trajectory Directionality Score",
+          "category": "Single-Cell Specific",
+          "description": "Evaluates the dominance of the primary developmental axis by comparing the first principal component's variance to others.",
+          "range": "0-1",
+          "interpretation": "Higher indicates a clear developmental trajectory"
+        },
+        {
+          "id": "noise_resilience",
+          "name": "Noise Resilience Score",
+          "category": "Technical Quality",
+          "description": "Evaluates how well the dimensionality reduction filters technical noise by computing signal-to-noise ratio from principal components.",
+          "range": "0-1",
+          "interpretation": "Higher indicates good noise filtering"
+        }
+      ]
+    },
+    {
+      "id": "DRE",
+      "name": "Dimensionality Reduction Evaluator",
+      "full_name": "DimensionalityReductionEvaluator",
+      "description": "Evaluates dimensionality reduction quality by measuring structure preservation between the latent space and its 2D visualization projection (UMAP or t-SNE). This metric assesses how well the visualization preserves the original latent space structure.",
+      "projection_note": "DRE metrics are calculated by comparing the latent space representation against UMAP or t-SNE projections. The evaluator measures how faithfully these visualization methods preserve local and global structures from the latent space.",
+      "supported_projections": ["UMAP", "t-SNE"],
+      "metrics": [
+        {
+          "id": "distance_correlation",
+          "name": "Distance Correlation",
+          "category": "Global Structure",
+          "description": "Spearman correlation between pairwise distances in the latent space and the 2D projection (UMAP/t-SNE). Measures how well global distance relationships are preserved in the visualization.",
+          "range": "0-1",
+          "interpretation": "Higher (close to 1) indicates the projection faithfully preserves relative distances from the latent space"
+        },
+        {
+          "id": "Q_local",
+          "name": "Local Quality (Q_local)",
+          "category": "Local Structure",
+          "description": "Average quality score for neighborhood preservation in the projection, derived from the co-ranking matrix comparing latent space and projected neighborhoods.",
+          "range": "0-1",
+          "interpretation": "Higher indicates local neighborhood structure is well preserved in the visualization"
+        },
+        {
+          "id": "Q_global",
+          "name": "Global Quality (Q_global)",
+          "category": "Global Structure",
+          "description": "Average quality score measuring large-scale structure fidelity between latent space and its projection.",
+          "range": "0-1",
+          "interpretation": "Higher indicates global structure is well preserved in the visualization"
+        }
+      ]
+    },
+    {
+      "id": "Clustering",
+      "name": "Clustering Metrics",
+      "full_name": "Clustering Quality Evaluator",
+      "description": "Clustering quality metrics computed on latent representations to assess how well the learned representations support cell type separation.",
+      "metrics": [
+        {
+          "id": "ASW",
+          "name": "Average Silhouette Width",
+          "category": "Cluster Separation",
+          "description": "Measures how similar each sample is to its own cluster compared to other clusters.",
+          "range": "-1 to 1",
+          "interpretation": "Higher indicates well-separated clusters. Values near 0 indicate overlapping clusters."
+        },
+        {
+          "id": "CAL",
+          "name": "Calinski-Harabasz Index",
+          "category": "Cluster Validity",
+          "description": "Ratio of between-cluster dispersion to within-cluster dispersion. Also known as the Variance Ratio Criterion.",
+          "range": "0 to infinity",
+          "interpretation": "Higher indicates denser and well-separated clusters."
+        },
+        {
+          "id": "DAV",
+          "name": "Davies-Bouldin Index",
+          "category": "Cluster Compactness",
+          "description": "Average similarity ratio of each cluster with its most similar cluster. Lower values indicate better clustering.",
+          "range": "0 to infinity",
+          "interpretation": "Lower indicates more compact and well-separated clusters."
+        },
+        {
+          "id": "COR",
+          "name": "Correlation Measure",
+          "category": "Disentanglement",
+          "description": "Average absolute off-diagonal correlation between latent dimensions. Measures independence of learned latent factors.",
+          "range": "0-1",
+          "interpretation": "Lower indicates better disentanglement (more independent latent dimensions)."
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "overview": {
+      "LSE": {
+        "focus": "Intrinsic latent space properties",
+        "input": "Latent space only",
+        "use_case": "Evaluating VAE/autoencoder latent representations"
+      },
+      "DRE": {
+        "focus": "Structure preservation between latent space and visualization",
+        "input": "Latent space + UMAP/t-SNE projection",
+        "use_case": "Evaluating how well visualizations represent the latent space"
+      },
+      "Clustering": {
+        "focus": "Cluster quality in latent space",
+        "input": "Latent representations + cluster labels",
+        "use_case": "Evaluating clustering performance"
+      }
+    }
+  },
+  "quality_levels": [
+    {"threshold": 0.8, "level": "High", "description": "Strong performance on this metric"},
+    {"threshold": 0.6, "level": "Good", "description": "Acceptable performance"},
+    {"threshold": 0.4, "level": "Moderate", "description": "Room for improvement"},
+    {"threshold": 0.0, "level": "Low", "description": "Needs significant improvement"}
+  ],
+  "total_metrics": 13
+}
