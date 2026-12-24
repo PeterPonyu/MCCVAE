@@ -15,11 +15,10 @@ export const models = ({ models: { models: list, categories }, base }) => {
   if (named.size !== list.length) throw new Error('two models share a name');
   return {
     at: 'models/', kind: 'methods', scripts: ['lists.js'], title: `${list.length} models compared with MCCVAE`,
-    description: `The ${list.length} methods in the MCCVAE comparison, from principal component analysis to diffusion models, with what they do, article and code.`,
+    description: `The ${list.length} methods compared with MCCVAE, from principal component analysis to diffusion models, with description, article and code.`,
     main: `<div class="f-wrap"><div class="f-two top">
-<div><h1>${list.length} models</h1>
-<p class="f-lead">The methods that MCCVAE is compared with, in ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][categories.length] ?? categories.length} groups, each with its article and its code.</p>
-<p class="after">The article compares two more, scVI and scTour, which have no entry here. GM-VAE is listed as the origin of the four geometric models.</p></div>
+<div><h1>${list.length} compared models</h1>
+<p class="f-lead">Methods in ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][categories.length] ?? categories.length} groups, with description, article and code.</p></div>
 <div><h2 class="f-h3">By year</h2><dl class="years">${years.map((y) => `<div><dt>${y}</dt><dd>${list.filter((m) => m.publication_year === y).map((m) => `<a href="#${slug(m.abbreviation)}">${esc(m.abbreviation)}</a>`).join(', ')}</dd></div>`).join('')}</dl></div></div>
 <div class="f-filter">${search('Name, idea, author or journal')}
 <select class="f-select" id="group" aria-label="Group"><option value="">All groups</option>${categories.map((c) => `<option value="${slug(c.name)}">${esc(c.name)} (${c.count})</option>`).join('')}</select></div>

@@ -14,8 +14,6 @@
 
 **Project page:** [https://peterponyu.github.io/MCCVAE/](https://peterponyu.github.io/MCCVAE/)
 
-**Publication status:** Published in *Biomedical Signal Processing and Control*.
-
 **Fu, Z.**, Chen, C., Zhang, K. (2026). Islands and bridges: Momentum contrastive coupling unifies discrete and continuous structure in single-cell omics. *Biomedical Signal Processing and Control*, 122, 110376. [DOI](https://doi.org/10.1016/j.bspc.2026.110376) · [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S1746809426009304)
 
 MCC is a deep learning framework for single-cell genomics analysis. It combines a Momentum Contrastive (MoCo) module with an information-bottleneck coupling within a Variational Autoencoder (VAE) framework.
@@ -37,7 +35,7 @@ pip install mccvae
 pip install "mccvae[all]"
 ```
 
-This installs PyTorch 2.15 or older: PyTorch 2.16 removed `torch.jit.script`, which `geoopt` 0.5.1 and PyTorch Geometric 2.8.1 still need for the comparison models.
+The package requires PyTorch below 2.16.
 
 To run the web interface, install from source:
 

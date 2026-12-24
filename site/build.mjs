@@ -37,7 +37,7 @@ ${at === null ? '<meta name="robots" content="noindex">' : `<link rel="canonical
 <meta property="og:image" content="${origin}${base}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A map of made-up cells: three groups joined by bridges and one island apart">
+<meta property="og:image:alt" content="Simulated cells: three groups joined by transitions and one separate group">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${base}assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
