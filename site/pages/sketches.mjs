@@ -44,7 +44,7 @@ const draw = {
   ASW: [silhouette, 'Solid line: from one cell to its own group. Dashed: to the nearest other group.'],
   CAL: [spreadOut, 'Lines: from the middle of all cells to each group. Circles: how far a group spreads.'],
   DAV: [compact, 'Circles: how far a group spreads. Lines: from group to group.'],
-  COR: [pair, 'Every dot is a cell; the axes are two latent numbers.'],
+  COR: [pair, 'Each dot is a cell; the axes are two latent dimensions.'],
   distance_correlation: [distances, 'Every dot is a pair of cells: distance in the latent space across, in the two-dimensional view upwards.'],
   Q_local: [neighbours, 'The two-dimensional view. Marked: the eight cells that are nearest to one cell in the latent space.'],
   Q_global: [order, 'The two-dimensional view. The shade gives the place of the group in the latent space.'],
